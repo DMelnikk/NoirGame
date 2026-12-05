@@ -2,7 +2,9 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\Locale;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -35,9 +37,16 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $locale = app()->getLocale();
+
         return [
             ...parent::share($request),
             'appName' => config('app.name'),
+            'locale' => $locale,
+            'locales' => Inertia::once(fn (): array => Locale::options()),
+            'translations' => Inertia::once(
+                fn (): array => app('translator')->getLoader()->load($locale, '*','*')
+            )->as("translations-{$locale}"),
             //
         ];
     }
