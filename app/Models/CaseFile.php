@@ -41,4 +41,22 @@ class CaseFile extends Model
         return $this->hasOne(Suspect::class)->where('is_murderer', true);
     }
 
+
+    /**
+     * @return HasMany<TimelineEvent, $this>
+     */
+    public function timelineEvents(): HasMany
+    {
+        return $this->hasMany(TimelineEvent::class);
+    }
+
+    /**
+     * @return HasMany<Clue, $this>
+     */
+    public function clues(): HasMany
+    {
+        return $this->hasMany(Clue::class);
+    }
+
+
 }

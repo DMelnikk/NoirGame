@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Spatie\Translatable\Attributes\Translatable;
 use Spatie\Translatable\HasTranslations;
 
@@ -40,4 +41,18 @@ class Suspect extends Model
     {
         return $this->belongsTo(CaseFile::class);
     }
+
+    /**
+     * Timeline events this suspect knows about.
+     *
+     * @return BelongsToMany<TimelineEvent, $this, SuspectKnowledge, 'knowledge'>
+     */
+    public function knownEvents(): BelongsToMany
+    {
+        return $this->belongsToMany(TimelineEvent::class, 'suspect_knowledge')
+            ->using(SuspectKnowledge::class)
+            ->as('knowledge')
+            ->withPivot('source', 'willing_to_share');
+    }
+
 }
