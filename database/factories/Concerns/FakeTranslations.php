@@ -18,11 +18,7 @@ trait FakeTranslations
         $translations = [];
 
         foreach (Locale::cases() as $locale) {
-            $translations[$locale->value] = $fake(fake(match ($locale) {
-                Locale::En => 'en_US',
-                Locale::Ro => 'ro_RO',
-                Locale::Ru => 'ru_RU',
-            }));
+            $translations[$locale->value] = $fake(LocaleFaker::for($locale));
         }
 
         return $translations;

@@ -54,7 +54,9 @@ class Investigation extends Model
      */
     public function discoveredClues(): BelongsToMany
     {
-        return $this->belongsToMany(Clue::class, 'discovered_clues')->withTimestamps();
+        return $this->belongsToMany(Clue::class, 'discovered_clues')
+            ->withTimestamps()
+            ->orderByPivot('created_at');
     }
 
     /**
