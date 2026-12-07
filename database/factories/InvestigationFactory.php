@@ -42,8 +42,8 @@ class InvestigationFactory extends Factory
     public function failed(): static
     {
         return $this->state(fn (array $attributes): array => [
-           'status' => InvestigationStatus::Failed,
-           'finished_at' => now(),
+            'status' => InvestigationStatus::Failed,
+            'finished_at' => now(),
         ]);
     }
 }

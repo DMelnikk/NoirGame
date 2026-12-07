@@ -9,12 +9,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['suspect_id','stress'])]
+#[Fillable(['suspect_id', 'stress'])]
 class Interrogation extends Model
 {
     /** @use HasFactory<InterrogationFactory> */
     use HasFactory;
-
 
     /**
      * Get the attributes that should be cast.
@@ -24,7 +23,7 @@ class Interrogation extends Model
     protected function casts(): array
     {
         return [
-            'stress' => 'integer'
+            'stress' => 'integer',
         ];
     }
 

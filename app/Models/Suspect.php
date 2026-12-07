@@ -54,5 +54,4 @@ class Suspect extends Model
             ->as('knowledge')
             ->withPivot('source', 'willing_to_share');
     }
-
 }

@@ -26,8 +26,8 @@ class Investigation extends Model
     protected function casts(): array
     {
         return [
-          'status' => InvestigationStatus::class,
-          'finished_at' => 'datetime',
+            'status' => InvestigationStatus::class,
+            'finished_at' => 'datetime',
         ];
     }
 

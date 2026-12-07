@@ -24,7 +24,7 @@ class AccusationFactory extends Factory
             'investigation_id' => Investigation::factory(),
             'suspect_id' => fn (array $attributes) => Suspect::factory()->state([
                 'case_file_id' => Investigation::find($attributes['investigation_id'])
-                    ->case_file_id
+                    ->case_file_id,
             ]),
             'motive' => fake()->sentence(),
             'reasoning' => fake()->paragraph(),

@@ -35,7 +35,7 @@ class InterrogationMessageFactory extends Factory
     public function fromSuspect(): static
     {
         return $this->state(fn (array $attributes): array => [
-           'role' => MessageRole::Suspect,
+            'role' => MessageRole::Suspect,
         ]);
     }
 }

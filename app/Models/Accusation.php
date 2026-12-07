@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['suspect_id','motive','reasoning','is_correct','score','verdict','locale'])]
+#[Fillable(['suspect_id', 'motive', 'reasoning', 'is_correct', 'score', 'verdict', 'locale'])]
 class Accusation extends Model
 {
     /** @use HasFactory<AccusationFactory> */
@@ -23,10 +23,10 @@ class Accusation extends Model
     protected function casts(): array
     {
         return [
-          'is_correct' => 'boolean',
-          'score' => 'integer',
-          'verdict' => 'array',
-          'locale' => Locale::class,
+            'is_correct' => 'boolean',
+            'score' => 'integer',
+            'verdict' => 'array',
+            'locale' => Locale::class,
         ];
     }
 

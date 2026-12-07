@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('source');
             $table->boolean('willing_to_share')->default(true);
 
-            $table->primary(['suspect_id','timeline_event_id']);
+            $table->primary(['suspect_id', 'timeline_event_id']);
         });
     }
 

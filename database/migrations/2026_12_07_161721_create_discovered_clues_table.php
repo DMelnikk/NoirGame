@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('clue_id')->constrained()->cascadeOnDelete();
             $table->timestamps();
 
-            $table->primary(['investigation_id','clue_id']);
+            $table->primary(['investigation_id', 'clue_id']);
         });
     }
 

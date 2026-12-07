@@ -18,7 +18,7 @@ return new class extends Migration
             $table->unsignedTinyInteger('stress')->default(0);
             $table->timestamps();
 
-            $table->unique(['investigation_id','suspect_id']);
+            $table->unique(['investigation_id', 'suspect_id']);
         });
     }
 

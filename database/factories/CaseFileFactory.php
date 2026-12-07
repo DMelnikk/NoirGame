@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 class CaseFileFactory extends Factory
 {
     use FakeTranslations;
+
     /**
      * Define the model's default state.
      *
@@ -34,7 +35,6 @@ class CaseFileFactory extends Factory
             'solution_summary' => $this->fakeTranslations(fn (Generator $faker): string => $faker->realText(400)),
         ];
     }
-
 
     /**
      * Indicate that the case is still being generated.

@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['role','content','locale','presented_clue_id'])]
+#[Fillable(['role', 'content', 'locale', 'presented_clue_id'])]
 class InterrogationMessage extends Model
 {
     /** @use HasFactory<InterrogationMessageFactory> */
@@ -42,6 +42,6 @@ class InterrogationMessage extends Model
      */
     public function presentedClue(): BelongsTo
     {
-        return $this->belongsTo(Clue::class,'presented_clue_id');
+        return $this->belongsTo(Clue::class, 'presented_clue_id');
     }
 }

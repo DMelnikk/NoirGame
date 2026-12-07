@@ -13,11 +13,10 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Spatie\Translatable\Attributes\Translatable;
 use Spatie\Translatable\HasTranslations;
 
-
-#[Fillable(['status','title','setting','victim_name','cause_of_death','time_of_death',
-    'crime_scene','solution_summary'])]
+#[Fillable(['status', 'title', 'setting', 'victim_name', 'cause_of_death', 'time_of_death',
+    'crime_scene', 'solution_summary'])]
 #[Hidden(['solution_summary'])]
-#[Translatable(['title','setting','victim_name','cause_of_death','crime_scene','solution_summary'])]
+#[Translatable(['title', 'setting', 'victim_name', 'cause_of_death', 'crime_scene', 'solution_summary'])]
 class CaseFile extends Model
 {
     /** @use HasFactory<CaseFileFactory> */
@@ -40,7 +39,6 @@ class CaseFile extends Model
     {
         return $this->hasOne(Suspect::class)->where('is_murderer', true);
     }
-
 
     /**
      * @return HasMany<TimelineEvent, $this>
@@ -65,6 +63,4 @@ class CaseFile extends Model
     {
         return $this->hasMany(Investigation::class);
     }
-
-
 }

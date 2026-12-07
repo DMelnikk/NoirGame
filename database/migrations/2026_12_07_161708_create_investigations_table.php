@@ -19,7 +19,7 @@ return new class extends Migration
             $table->timestamp('finished_at')->nullable();
             $table->timestamps();
 
-            $table->unique(['user_id','case_file_id']);
+            $table->unique(['user_id', 'case_file_id']);
         });
     }
 

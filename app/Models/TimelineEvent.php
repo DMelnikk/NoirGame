@@ -15,7 +15,6 @@ use Spatie\Translatable\HasTranslations;
 #[Translatable(['location', 'description'])]
 class TimelineEvent extends Model
 {
-
     /** @use HasFactory<TimelineEventFactory> */
     use HasFactory, HasTranslations;
 
@@ -46,9 +45,9 @@ class TimelineEvent extends Model
      */
     public function suspects(): BelongsToMany
     {
-        return $this->belongsToMany(Suspect::class,'suspect_knowledge')
+        return $this->belongsToMany(Suspect::class, 'suspect_knowledge')
             ->using(SuspectKnowledge::class)
             ->as('knowledge')
-            ->withPivot('source','willing_to_share');
+            ->withPivot('source', 'willing_to_share');
     }
 }

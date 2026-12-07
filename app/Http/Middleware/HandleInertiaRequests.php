@@ -45,7 +45,7 @@ class HandleInertiaRequests extends Middleware
             'locale' => $locale,
             'locales' => Inertia::once(fn (): array => Locale::options()),
             'translations' => Inertia::once(
-                fn (): array => app('translator')->getLoader()->load($locale, '*','*')
+                fn (): array => app('translator')->getLoader()->load($locale, '*', '*')
             )->as("translations-{$locale}"),
             //
         ];
