@@ -58,5 +58,13 @@ class CaseFile extends Model
         return $this->hasMany(Clue::class);
     }
 
+    /**
+     * @return HasMany<Investigation, $this>
+     */
+    public function investigations(): HasMany
+    {
+        return $this->hasMany(Investigation::class);
+    }
+
 
 }
